@@ -39,10 +39,11 @@ jobs:
         run: npx electron-builder --publish always
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # macOS signing + notarization run ONLY if these secrets are configured.
-          # Without them, an unsigned .dmg is produced (right-click → Open to launch).
-          CSC_LINK: ${{ secrets.MAC_CSC_LINK }}
-          CSC_KEY_PASSWORD: ${{ secrets.MAC_CSC_KEY_PASSWORD }}
-          APPLE_ID: ${{ secrets.APPLE_ID }}
-          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          # Ship unsigned for now (no Apple/Windows certificate). Passing empty signing
+          # secrets makes electron-builder treat "" as a cert path and fail, so we keep
+          # them out and disable signing discovery instead.
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+          # To enable macOS signing + notarization later: remove the line above and add
+          # repo secrets MAC_CSC_LINK, MAC_CSC_KEY_PASSWORD, APPLE_ID,
+          # APPLE_APP_SPECIFIC_PASSWORD, APPLE_TEAM_ID, then map them to
+          # CSC_LINK / CSC_KEY_PASSWORD / APPLE_* env vars here.
