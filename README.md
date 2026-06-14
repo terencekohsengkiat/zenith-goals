@@ -7,6 +7,20 @@ each card, and export the whole thing to PDF.
 
 Projects are saved as a single **human-readable Markdown file** (`.gsmd`) you can share or hand-edit.
 
+## ⬇️ Download & install
+
+Get the latest installer from the **[Releases page](https://github.com/terencekohsengkiat/zenith-goals/releases/latest)** → under **Assets**, download the file for your system:
+
+| Your system | File to download |
+| --- | --- |
+| **Windows** | `Zenith-Goals-Setup-0.1.0.exe` |
+| **Mac — Apple Silicon** (M1/M2/M3/M4) | `Zenith-Goals-0.1.0-arm64.dmg` |
+| **Mac — Intel** | `Zenith-Goals-0.1.0.dmg` |
+
+**Windows:** double-click the `.exe`. If "Windows protected your PC" appears, click **More info → Run anyway** (the app isn't code-signed yet).
+
+**Mac:** open the `.dmg`, drag **Zenith Goals** into **Applications**. On first launch, **right-click (Control-click) the app → Open → Open** (needed once, because the app isn't notarised yet). If it says the app is "damaged", run in Terminal: `xattr -dr com.apple.quarantine "/Applications/Zenith Goals.app"`.
+
 ## Features
 
 - **Top-down holographic tree** — a 3D floating main-goal card with vertical sub-goal cards linked by
