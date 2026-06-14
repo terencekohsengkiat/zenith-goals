@@ -9,7 +9,9 @@ Projects are saved as a single **human-readable Markdown file** (`.gsmd`) you ca
 
 ## ⬇️ Download & install
 
-Get the latest installer from the **[Releases page](https://github.com/terencekohsengkiat/zenith-goals/releases/latest)** → under **Assets**, download the file for your system:
+### 👉 [**Download page**](https://terencekohsengkiat.github.io/zenith-goals/) — one-click buttons that auto-detect your system.
+
+Or grab a file directly from the **[Releases page](https://github.com/terencekohsengkiat/zenith-goals/releases/latest)** → under **Assets**:
 
 | Your system | File to download |
 | --- | --- |
