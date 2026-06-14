@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Download Zenith Goals</title>
+    <meta name="description" content="Download Zenith Goals — visualise your goals as floating holographic cards. Free for Windows and Mac." />
+    <style>
+      :root {
+        --bg-0: #070b15;
+        --ink: #e6edf7;
+        --ink-dim: #9fb0c8;
+        --gold: #c8a02e;
+        --accent: #6db3ff;
+        --panel: rgba(18, 25, 42, 0.72);
+        --panel-border: rgba(120, 160, 220, 0.2);
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(1100px 700px at 70% -10%, rgba(94, 124, 255, 0.18), transparent 60%),
+          radial-gradient(900px 800px at 12% 110%, rgba(200, 160, 46, 0.14), transparent 60%),
+          radial-gradient(circle at 50% 40%, #0c1322 0%, var(--bg-0) 75%);
+        background-attachment: fixed;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 48px 20px 60px;
+      }
+      .wrap { width: 100%; max-width: 860px; }
+      .hero { text-align: center; margin-bottom: 38px; }
+      .logo { width: 104px; height: 104px; filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.5)); }
+      h1 {
+        margin: 14px 0 6px;
+        font-size: 38px;
+        letter-spacing: 0.3px;
+        background: linear-gradient(90deg, #f4d680, var(--gold));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .tagline { color: var(--ink-dim); font-size: 16px; max-width: 540px; margin: 0 auto; line-height: 1.5; }
+      .version {
+        display: inline-block;
+        margin-top: 14px;
+        font-size: 12.5px;
+        color: var(--ink-dim);
+        border: 1px solid var(--panel-border);
+        border-radius: 999px;
+        padding: 3px 12px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        position: relative;
+        background: var(--panel);
+        border: 1px solid var(--panel-border);
+        border-radius: 16px;
+        padding: 22px 20px;
+        backdrop-filter: blur(8px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 6px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      }
+      .card.recommended { border-color: rgba(200, 160, 46, 0.6); box-shadow: 0 0 30px rgba(200, 160, 46, 0.25), 0 18px 40px rgba(0, 0, 0, 0.35); }
+      .ribbon {
+        position: absolute;
+        top: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: linear-gradient(90deg, #f4d680, var(--gold));
+        color: #2a210a;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        padding: 3px 12px;
+        border-radius: 999px;
+        display: none;
+      }
+      .card.recommended .ribbon { display: block; }
+      .os-ic { font-size: 34px; line-height: 1; }
+      .card h2 { margin: 4px 0 0; font-size: 18px; }
+      .card .sub { color: var(--ink-dim); font-size: 12.5px; min-height: 16px; }
+      .dl {
+        margin-top: 12px;
+        width: 100%;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        text-decoration: none;
+        color: #08111f;
+        background: linear-gradient(180deg, #8ec6ff, var(--accent));
+        border: none;
+        border-radius: 10px;
+        padding: 11px 14px;
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+        transition: transform 0.08s ease, filter 0.15s ease;
+      }
+      .card.recommended .dl { background: linear-gradient(180deg, #f4d680, var(--gold)); }
+      .dl:hover { filter: brightness(1.07); }
+      .dl:active { transform: translateY(1px); }
+      .dl .size { font-weight: 500; font-size: 11px; opacity: 0.7; }
+      .dl.disabled { pointer-events: none; opacity: 0.55; }
+
+      .note {
+        margin-top: 28px;
+        background: var(--panel);
+        border: 1px solid var(--panel-border);
+        border-radius: 14px;
+        padding: 6px 18px;
+      }
+      .note summary { cursor: pointer; padding: 12px 0; font-weight: 600; }
+      .note p { color: var(--ink-dim); line-height: 1.6; font-size: 14px; }
+      .note code { background: rgba(8, 12, 22, 0.7); padding: 1px 6px; border-radius: 5px; color: var(--accent); }
+      footer { margin-top: 34px; text-align: center; color: var(--ink-dim); font-size: 13px; }
+      footer a { color: var(--accent); text-decoration: none; }
+      footer a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="hero">
+        <svg class="logo" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0a1632" />
+              <stop offset="0.52" stop-color="#123a86" />
+              <stop offset="1" stop-color="#1f74ea" />
+            </linearGradient>
+            <radialGradient id="sg" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#fff7d6" stop-opacity="0.95" />
+              <stop offset="0.5" stop-color="#ffe9a8" stop-opacity="0.35" />
+              <stop offset="1" stop-color="#ffe9a8" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect x="40" y="40" width="944" height="944" rx="210" fill="url(#bg)" />
+          <g transform="translate(0,30)">
+            <polygon points="322,520 340,728 208,728" fill="#d2ddee" />
+            <polygon points="322,520 430,728 340,728" fill="#a9bbd6" />
+            <polygon points="702,520 816,728 684,728" fill="#c2cfe6" />
+            <polygon points="702,520 684,728 594,728" fill="#94a9c8" />
+            <polygon points="512,318 398,566 512,540" fill="#f5f8fd" />
+            <polygon points="512,318 512,540 626,566" fill="#dbe6f5" />
+            <polygon points="398,566 512,742 512,540" fill="#c6d3ea" />
+            <polygon points="512,540 512,742 626,566" fill="#b1c2dd" />
+            <circle cx="512" cy="232" r="120" fill="url(#sg)" />
+            <path d="M512 150 L532 210 L592 232 L532 254 L512 314 L492 254 L432 232 L492 210 Z" fill="#fffdf2" />
+          </g>
+        </svg>
+        <h1>Zenith Goals</h1>
+        <p class="tagline">Visualise your goals as floating, holographic cards. Free for Windows and Mac.</p>
+        <div class="version" id="version">Loading latest version…</div>
+      </div>
+
+      <div class="cards">
+        <div class="card" id="card-win">
+          <span class="ribbon">Recommended</span>
+          <div class="os-ic">🪟</div>
+          <h2>Windows</h2>
+          <div class="sub">Windows 10 &amp; 11</div>
+          <a class="dl disabled" id="dl-win" href="https://github.com/terencekohsengkiat/zenith-goals/releases/latest">
+            <span>Download</span><span class="size">.exe installer</span>
+          </a>
+        </div>
+
+        <div class="card" id="card-mac-arm">
+          <span class="ribbon">Recommended</span>
+          <div class="os-ic">🍎</div>
+          <h2>Mac · Apple Silicon</h2>
+          <div class="sub">M1 / M2 / M3 / M4</div>
+          <a class="dl disabled" id="dl-mac-arm" href="https://github.com/terencekohsengkiat/zenith-goals/releases/latest">
+            <span>Download</span><span class="size">.dmg</span>
+          </a>
+        </div>
+
+        <div class="card" id="card-mac-intel">
+          <span class="ribbon">Recommended</span>
+          <div class="os-ic">🍎</div>
+          <h2>Mac · Intel</h2>
+          <div class="sub">Older Intel Macs</div>
+          <a class="dl disabled" id="dl-mac-intel" href="https://github.com/terencekohsengkiat/zenith-goals/releases/latest">
+            <span>Download</span><span class="size">.dmg</span>
+          </a>
+        </div>
+      </div>
+
+      <details class="note">
+        <summary>First launch — important (the app isn't code-signed yet)</summary>
+        <p>
+          <strong>Windows:</strong> if a blue “Windows protected your PC” box appears, click
+          <strong>More info → Run anyway</strong>.
+        </p>
+        <p>
+          <strong>Mac:</strong> open the <code>.dmg</code>, drag <strong>Zenith Goals</strong> into
+          <strong>Applications</strong>, then <strong>right-click (Control-click) the app → Open → Open</strong>
+          (only needed the first time). If it says the app is “damaged”, open Terminal and run:
+          <br /><code>xattr -dr com.apple.quarantine "/Applications/Zenith Goals.app"</code>
+        </p>
+      </details>
+
+      <footer>
+        Open source ·
+        <a href="https://github.com/terencekohsengkiat/zenith-goals">View on GitHub</a> ·
+        <a href="https://github.com/terencekohsengkiat/zenith-goals/releases/latest">All downloads</a>
+      </footer>
+    </div>
+
+    <script>
+      const REPO = 'terencekohsengkiat/zenith-goals'
+
+      function wire(id, asset) {
+        if (!asset) return
+        const el = document.getElementById(id)
+        el.href = asset.browser_download_url
+        const mb = (asset.size / 1048576).toFixed(0)
+        el.querySelector('.size').textContent = mb + ' MB'
+        el.classList.remove('disabled')
+      }
+
+      function recommend() {
+        const ua = navigator.userAgent
+        const isWin = /Windows/i.test(ua)
+        const isMac = /Mac/i.test(ua) && !/iPhone|iPad|iPod/i.test(ua)
+        if (isWin) document.getElementById('card-win').classList.add('recommended')
+        else if (isMac) document.getElementById('card-mac-arm').classList.add('recommended')
+      }
+
+      recommend()
+
+      fetch('https://api.github.com/repos/' + REPO + '/releases/latest', {
+        headers: { Accept: 'application/vnd.github+json' }
+      })
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((rel) => {
+          document.getElementById('version').textContent =
+            'Latest version: ' + (rel.tag_name || '')
+          const assets = rel.assets || []
+          const find = (pred) => assets.find(pred)
+          wire('dl-win', find((a) => /\.exe$/i.test(a.name)))
+          wire('dl-mac-arm', find((a) => /arm64.*\.dmg$/i.test(a.name)))
+          wire(
+            'dl-mac-intel',
+            find((a) => /\.dmg$/i.test(a.name) && !/arm64/i.test(a.name))
+          )
+        })
+        .catch(() => {
+          // Leave fallback links pointing at the Releases page.
+          document.getElementById('version').textContent =
+            'Download the latest version from GitHub →'
+          document.querySelectorAll('.dl').forEach((el) => el.classList.remove('disabled'))
+        })
+    </script>
+  </body>
+</html>
