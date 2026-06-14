@@ -1,0 +1,23 @@
+---
+projectTargetDate: 2028-07-15
+view:
+  panX: 0
+  panY: 0
+  zoom: 1
+levelLimit: null
+schemaVersion: 1
+---
+
+- Win Olympic Gold @2028-07-15 (47%) [The dream.//Stay healthy and consistent.] ^gsv-root0001
+  - Improve fitness @2027-01-01 (58%) ^gsv-perf0001
+    - Train 5x per week (75%) [Mon/Wed/Fri on water, Tue/Thu gym.] ^gsv-proc0001
+    - Altitude camp (40%) ^gsv-proc0002
+  - Win national selection @2027-09-01 (35%) ^gsv-perf0002
+    - Top-3 at trials (60%) ^gsv-proc0003
+    - Beat current champion (10%) [Study their racing line.//Practice starts.] ^gsv-proc0004
+
+<!-- gsv-styles
+root0001: bg=#16233f fg=#eaf2ff size=18 bold
+perf0001: bg=#0e3b2e
+perf0002: bg=#3b1d2e
+-->

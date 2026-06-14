@@ -1,0 +1,48 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1632"/>
+      <stop offset="0.52" stop-color="#123a86"/>
+      <stop offset="1" stop-color="#1f74ea"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.66" r="0.62">
+      <stop offset="0" stop-color="#54a0ff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#54a0ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="0.4" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="starGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff7d6" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#ffe9a8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- background -->
+  <rect x="40" y="40" width="944" height="944" rx="210" fill="url(#bg)"/>
+  <rect x="40" y="40" width="944" height="944" rx="210" fill="url(#glow)"/>
+  <rect x="40" y="40" width="944" height="500" rx="210" fill="url(#sheen)"/>
+
+  <g transform="translate(0,30)">
+    <!-- left fin -->
+    <polygon points="322,520 340,728 208,728" fill="#d2ddee"/>
+    <polygon points="322,520 430,728 340,728" fill="#a9bbd6"/>
+    <!-- right fin -->
+    <polygon points="702,520 816,728 684,728" fill="#c2cfe6"/>
+    <polygon points="702,520 684,728 594,728" fill="#94a9c8"/>
+
+    <!-- central diamond spire -->
+    <polygon points="512,318 398,566 512,540" fill="#f5f8fd"/>
+    <polygon points="512,318 512,540 626,566" fill="#dbe6f5"/>
+    <polygon points="398,566 512,742 512,540" fill="#c6d3ea"/>
+    <polygon points="512,540 512,742 626,566" fill="#b1c2dd"/>
+    <!-- central highlight ridge -->
+    <polygon points="512,318 500,540 512,540" fill="#ffffff" opacity="0.65"/>
+
+    <!-- glowing star -->
+    <circle cx="512" cy="232" r="120" fill="url(#starGlow)"/>
+    <path d="M512 150 L532 210 L592 232 L532 254 L512 314 L492 254 L432 232 L492 210 Z" fill="#fffdf2"/>
+  </g>
+</svg>

@@ -1,0 +1,53 @@
+appId: com.terence.zenithgoals
+productName: Zenith Goals
+copyright: Copyright © 2026 Terence Koh
+
+directories:
+  output: dist-installers
+  buildResources: build
+
+files:
+  - out/**
+  - package.json
+
+# Associate .md (and our own .goal.md) so double-clicking a project opens the app.
+fileAssociations:
+  - ext: gsmd
+    name: Zenith Goals Project
+    role: Editor
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Zenith Goals
+
+mac:
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+  icon: build/icon.icns
+  category: public.app-category.productivity
+  hardenedRuntime: true
+
+dmg:
+  title: Zenith Goals
+
+linux:
+  target:
+    - AppImage
+  category: Utility
+# Note: `publish` is intentionally not set here so local `--win` builds finish cleanly.
+# In CI, `electron-builder --publish always` auto-detects the GitHub repo from the
+# checkout's git remote and publishes installers to the GitHub Release.

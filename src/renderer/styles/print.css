@@ -1,0 +1,41 @@
+/* Applied in both windows, but only the print window mounts .print-page. */
+
+.print-page {
+  position: relative;
+}
+
+/* Disable the gentle float + the enter fade + transitions for a deterministic
+   capture. The enter fade lives on .card-outer (starts at opacity 0), so it MUST
+   be neutralised here or printToPDF captures invisible cards. */
+.print-page .card-outer,
+.static,
+.static .card-inner,
+.static .floaty,
+.print-page .card-inner {
+  animation: none !important;
+  transition: none !important;
+  opacity: 1 !important;
+}
+.print-page .card-actions,
+.print-page .card-slider,
+.print-page .collapse-btn {
+  display: none !important;
+}
+
+/* When exporting on a light background, lift card contrast. */
+.print-light .card-title-bar {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.02));
+}
+
+@media print {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+}
+
+@page {
+  margin: 0;
+}
